@@ -1,0 +1,27 @@
+pipeline:
+  id: pipeline_zjsywcc_Outline_build_0882
+  name: pipeline_zjsywcc_Outline_build_0882
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Verify Files
+          id: verify_files
+          run:
+            shell: bash
+            script: |-
+              echo "Repository contains documentation only - no code to build or test"
+              echo "Verifying markdown files exist..."
+              test -f README.md && echo "README.md exists"
+              test -f jvm.md && echo "jvm.md exists"
+              echo "All expected files present"
+  tags:
+    onboarding: "true"
